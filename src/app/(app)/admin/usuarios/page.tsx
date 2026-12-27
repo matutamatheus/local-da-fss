@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { Card, CardContent } from '@/components/ui/card'
+import { waLink } from '@/lib/phone'
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import type { UserProfile } from '@/lib/types'
@@ -43,7 +44,7 @@ export default function UsuariosPage() {
                   <p className="text-xs text-[var(--gray-500)]">{user.email}</p>
                   {user.telefone && (
                     <a
-                      href={`https://wa.me/55${user.telefone.replace(/\D/g, '')}`}
+                      href={waLink(user.telefone)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs text-green-600 hover:underline"

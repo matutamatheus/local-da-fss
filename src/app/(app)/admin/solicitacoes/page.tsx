@@ -7,6 +7,7 @@ import { StatusBadge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { Textarea } from '@/components/ui/textarea'
+import { waLink } from '@/lib/phone'
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { Check, X, Eye, Download, FileText, Film, ImageIcon, Undo2 } from 'lucide-react'
@@ -241,7 +242,7 @@ export default function AdminSolicitacoesPage() {
                 <p className="text-xs text-[var(--gray-400)]">{(selectedSol.solicitante as any)?.email}</p>
                 {(selectedSol.solicitante as any)?.telefone && (
                   <a
-                    href={`https://wa.me/55${(selectedSol.solicitante as any).telefone.replace(/\D/g, '')}`}
+                    href={waLink((selectedSol.solicitante as any).telefone)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs text-green-600 hover:underline"

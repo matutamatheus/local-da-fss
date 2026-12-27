@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { PhoneInput } from '@/components/ui/phone-input'
 import Link from 'next/link'
 
 export default function RegistroForm() {
@@ -152,12 +153,11 @@ export default function RegistroForm() {
               placeholder="seu@email.com"
               required
             />
-            <Input
+            <PhoneInput
               label="Telefone (WhatsApp)"
-              type="tel"
               value={telefone}
-              onChange={(e) => setTelefone(e.target.value)}
-              placeholder="(00) 00000-0000"
+              onChange={setTelefone}
+              placeholder="Número com DDD"
             />
             <Input
               label="Senha"

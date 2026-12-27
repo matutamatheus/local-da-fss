@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { PhoneInput } from '@/components/ui/phone-input'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
@@ -114,7 +115,7 @@ export default function EditarClientePage() {
             <Input label="Empresa" value={form.empresa} onChange={e => set('empresa', e.target.value)} />
             <div className="grid sm:grid-cols-2 gap-4">
               <Input label="E-mail" type="email" value={form.email} onChange={e => set('email', e.target.value)} />
-              <Input label="Telefone / WhatsApp" value={form.telefone} onChange={e => set('telefone', e.target.value)} />
+              <PhoneInput label="Telefone / WhatsApp" value={form.telefone} onChange={v => set('telefone', v)} />
             </div>
             <Input label="Site" type="url" value={form.site} onChange={e => set('site', e.target.value)} placeholder="https://..." />
           </CardContent>

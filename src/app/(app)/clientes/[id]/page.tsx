@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, Edit, Mail, Phone, Globe, Building, Users, BookOpen } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { waLink } from '@/lib/phone'
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 
@@ -132,7 +133,7 @@ export default async function ClienteDetailPage({ params }: { params: Promise<{ 
                   <dd className="text-sm mt-0.5 flex items-center gap-2">
                     <a href={`tel:${cliente.telefone}`} className="text-[var(--primary)] hover:underline">{cliente.telefone}</a>
                     <a
-                      href={`https://wa.me/55${cliente.telefone.replace(/\D/g, '')}`}
+                      href={waLink(cliente.telefone)}
                       target="_blank" rel="noopener noreferrer"
                       className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full hover:bg-green-200 transition-colors"
                     >WhatsApp</a>
